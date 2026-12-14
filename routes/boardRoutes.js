@@ -119,6 +119,7 @@ router.route('/list{/*page}')
             rows: rows,
             page: page,
             totalPage: totalPage,
+            totalCount: totalCount,
             userid: req.session.userid,
             keyword: keyword,
             mylist: false
@@ -179,6 +180,7 @@ router.route('/mylist{/*page}')
             rows: rows,
             page: page,
             totalPage: totalPage,
+            totalCount: totalCount,
             userid: req.session.userid,
             keyword: '',
             mylist: true

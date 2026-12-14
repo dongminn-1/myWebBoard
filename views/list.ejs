@@ -45,7 +45,7 @@
             let row = rows[i];
         %>
         <tr>
-            <td><%= row.idx %></td>
+            <td><%= totalCount - (page * 5) - i %></td>
             <td><%= row.userid %></td>
             <td>
                 <a href="/board/view/<%= row.idx %>?page=<%= page %>&keyword=<%= encodeURIComponent(keyword) %>">
