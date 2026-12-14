@@ -1,0 +1,70 @@
+/* 전체 페이지 */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f4f7;
+    color: #333333;
+    width: 85%;
+    margin: 30px auto;
+}
+/* 제목 */
+h1 {
+    color: #263b50;
+    text-align: center;
+    padding: 15px;
+    border-bottom: 2px solid #34495e;
+}
+/* 표 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 20px;
+}
+/* 표의 셀 */
+th, td {
+    border: 1px solid #dddddd;
+    padding: 12px;
+    text-align: center;
+}
+/* 표 제목 */
+th {
+    background-color: #34495e;
+    color: white;
+}
+/* 링크 */
+a {
+    color: #2864a5;
+    text-decoration: none;
+}
+/* 링크에 마우스를 올렸을 때 */
+a:hover {
+    text-decoration: underline;
+}
+/* 입력창 */
+input, textarea {
+    padding: 8px;
+    margin: 5px;
+    border: 1px solid #cccccc;
+}
+/* 버튼 */
+button, input[type="submit"], input[type="reset"] {
+    background-color: #34495e;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    margin: 5px;
+    cursor: pointer;
+}
+/* 버튼에 마우스를 올렸을 때 */
+button:hover, input[type="submit"]:hover,
+input[type="reset"]:hover {
+    background-color: #52718f;
+}
+/* 입력 폼 */
+form {
+    margin-top: 20px;
+}
+/* 본문 문단 */
+p {
+    line-height: 1.6;
+}

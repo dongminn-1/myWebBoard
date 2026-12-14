@@ -4,10 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+    <% if( mylist ) { %>
+    <h1>내가 쓴 글</h1>
+    <% } else { %>
     <h1>게시판</h1>
+    <% } %>
     <p>로그인 사용자: <%= userid %></p>
+    <!-- 게시글 검색 -->
+    <form action="/board/list" method="get">
+        <input type="text" name="keyword"
+            value="<%= keyword %>"
+            placeholder="제목 또는 내용 검색">
+        <input type="submit" value="검색">
+        <a href="/board/list">전체 목록</a>
+    </form>
+    <% if( mylist ) { %>
+        <a href="/board/list">전체 글 보기</a>
+    <% } else { %>
+        <a href="/board/mylist">내가 쓴 글 보기</a>
+    <% } %>
     <!-- 글쓰기 및 로그아웃 -->
     <a href="/board/write">글쓰기</a>
     <form action="/users/logout" method="post" style="display: inline;">
@@ -30,7 +48,7 @@
             <td><%= row.idx %></td>
             <td><%= row.userid %></td>
             <td>
-                <a href="/board/view/<%= row.idx %>?page=<%= page %>">
+                <a href="/board/view/<%= row.idx %>?page=<%= page %>&keyword=<%= encodeURIComponent(keyword) %>">
                     <%= row.title %>
                 </a>
             </td>
@@ -48,7 +66,11 @@
         <tr>
             <td width="33%">
                 <% if( prev >= 0 ) { %>
-                    <a href="/board/list/<%= prev %>">[이전]</a>
+                    <% if( mylist ) { %>
+                        <a href="/board/mylist/<%= prev %>">[이전]</a>
+                    <% } else { %>
+                        <a href="/board/list/<%= prev %>?keyword=<%= encodeURIComponent(keyword) %>">[이전]</a>
+                    <% } %>
                 <% } %>
             </td>
 
@@ -57,7 +79,11 @@
             </td>
             <td width="33%" align="right">
                 <% if( next < totalPage ) { %>
-                    <a href="/board/list/<%= next %>">[다음]</a>
+                    <% if( mylist ) { %>
+                        <a href="/board/mylist/<%= next %>">[다음]</a>
+                    <% } else { %>
+                        <a href="/board/list/<%= next %>?keyword=<%= encodeURIComponent(keyword) %>">[다음]</a>
+                    <% } %>
                 <% } %>
             </td>
         </tr>
